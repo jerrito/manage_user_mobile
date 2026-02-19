@@ -195,6 +195,34 @@ class ApiService {
     }
   }
 
+  /// Performs a PUT request.
+  /// Throws [ApiException] on failure.
+  Future<dynamic> put(
+    String endpoint, {
+    required Map<String, dynamic> data,
+    Map<String, dynamic>? queryParameters,
+    Map<String, String>? headers,
+  }) async {
+    _dio.options.headers.addAll(headers ?? {});
+    try {
+      if (await networkInfo.isConnected) {
+        final response = await _dio.put(
+          endpoint,
+          data: jsonEncode(data),
+          queryParameters: queryParameters,
+          options: Options(headers: _dio.options.headers),
+        );
+        return response.data;
+      } else {
+        throw ApiException(networkInfo.noNetworkMessage);
+      }
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    } catch (e) {
+      throw ApiException("An unexpected error occurred.");
+    }
+  }
+
   /// Performs a PATCH request.
   /// Throws [ApiException] on failure.
   Future<dynamic> patch(
