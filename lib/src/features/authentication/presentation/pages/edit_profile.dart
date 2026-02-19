@@ -17,10 +17,13 @@ class EditProfilePage extends StatefulWidget {
 class _EditProfilePageState extends State<EditProfilePage> {
   final _formKey = GlobalKey<FormState>();
   final _fullNameController = TextEditingController(text: 'Jane Cooper');
-  final _emailController = TextEditingController(text: 'jane.cooper@example.com');
+  final _emailController = TextEditingController(
+    text: 'jane.cooper@example.com',
+  );
   final _phoneController = TextEditingController(text: '+1 (555) 000-1234');
   final _bioController = TextEditingController(
-    text: 'Product Designer based in Brooklyn. I love creating clean interfaces and complex systems.',
+    text:
+        'Product Designer based in Brooklyn. I love creating clean interfaces and complex systems.',
   );
   bool _twoFactorEnabled = true;
 
@@ -64,7 +67,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
         actions: [
           TextButton(
             onPressed: _saveChanges,
-            child: const Text('Done', style: TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.w600)),
+            child: const Text(
+              'Done',
+              style: TextStyle(
+                color: AppTheme.primaryBlue,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
@@ -95,10 +104,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 const SizedBox(height: 4),
                 Text(
                   'jane.cooper@example.com',
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: AppTheme.textSecondary,
-                  ),
+                  style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
                 ),
                 const SizedBox(height: 28),
                 AppTextField(
@@ -155,13 +161,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     onChanged: (v) => setState(() => _twoFactorEnabled = v),
                     activeTrackColor: AppTheme.primaryBlue,
                   ),
-                  onTap: () => setState(() => _twoFactorEnabled = !_twoFactorEnabled),
+                  onTap: () =>
+                      setState(() => _twoFactorEnabled = !_twoFactorEnabled),
                 ),
                 const SizedBox(height: 32),
-                AppButton(
-                  label: 'Save Changes',
-                  onPressed: _saveChanges,
-                ),
+                AppButton(label: 'Save Changes', onPressed: _saveChanges),
                 const SizedBox(height: 40),
               ],
             ),
