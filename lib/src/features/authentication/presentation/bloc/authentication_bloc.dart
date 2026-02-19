@@ -29,13 +29,13 @@ class AuthenticationBloc
     required UpdateProfile updateProfile,
     required Logout logout,
     required RefreshToken refreshToken,
-  })  : _signUp = signUp,
-        _signIn = signIn,
-        _getMe = getMe,
-        _updateProfile = updateProfile,
-        _logout = logout,
-        _refreshToken = refreshToken,
-        super(AuthenticationInitial()) {
+  }) : _signUp = signUp,
+       _signIn = signIn,
+       _getMe = getMe,
+       _updateProfile = updateProfile,
+       _logout = logout,
+       _refreshToken = refreshToken,
+       super(AuthenticationInitial()) {
     on<SignUpRequested>(_onSignUp);
     on<SignInRequested>(_onSignIn);
     on<GetMeRequested>(_onGetMe);
@@ -49,12 +49,15 @@ class AuthenticationBloc
     Emitter<AuthenticationState> emit,
   ) async {
     emit(AuthenticationLoading());
-    final result = await _signUp(SignUpParams(
-      userName: event.userName,
-      email: event.email,
-      password: event.password,
-      phoneNumber: event.phoneNumber,
-    ));
+    final result = await _signUp(
+      SignUpParams(
+        userName: event.userName,
+        email: event.email,
+        password: event.password,
+        phoneNumber: event.phoneNumber,
+        fullName: event.fullName ?? '',
+      ),
+    );
     result.fold(
       (error) => emit(AuthenticationError(error)),
       (data) => emit(SignUpSuccess(data.user)),
@@ -66,10 +69,9 @@ class AuthenticationBloc
     Emitter<AuthenticationState> emit,
   ) async {
     emit(AuthenticationLoading());
-    final result = await _signIn(SignInParams(
-      email: event.email,
-      password: event.password,
-    ));
+    final result = await _signIn(
+      SignInParams(email: event.email, password: event.password),
+    );
     result.fold(
       (error) => emit(AuthenticationError(error)),
       (data) => emit(Authenticated(data.user)),
@@ -93,11 +95,13 @@ class AuthenticationBloc
     Emitter<AuthenticationState> emit,
   ) async {
     emit(AuthenticationLoading());
-    final result = await _updateProfile(UpdateProfileParams(
-      userName: event.userName,
-      email: event.email,
-      password: event.password,
-    ));
+    final result = await _updateProfile(
+      UpdateProfileParams(
+        userName: event.userName,
+        email: event.email,
+        password: event.password,
+      ),
+    );
     result.fold(
       (error) => emit(AuthenticationError(error)),
       (user) => emit(ProfileUpdated(user)),

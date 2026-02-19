@@ -12,26 +12,25 @@ class SignUpRequested extends AuthenticationEvent {
   final String email;
   final String password;
   final String? phoneNumber;
+  final String? fullName;
 
   const SignUpRequested({
     required this.userName,
+    required this.fullName,
     required this.email,
     required this.password,
     this.phoneNumber,
   });
 
   @override
-  List<Object?> get props => [userName, email, password, phoneNumber];
+  List<Object?> get props => [userName, email, password, phoneNumber, fullName];
 }
 
 class SignInRequested extends AuthenticationEvent {
   final String email;
   final String password;
 
-  const SignInRequested({
-    required this.email,
-    required this.password,
-  });
+  const SignInRequested({required this.email, required this.password});
 
   @override
   List<Object?> get props => [email, password];
