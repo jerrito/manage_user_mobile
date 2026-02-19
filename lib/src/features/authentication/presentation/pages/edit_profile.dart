@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../shared/theme/app_theme.dart';
@@ -7,6 +8,8 @@ import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/profile_avatar.dart';
 import '../../../../shared/widgets/settings_list_tile.dart';
+import '../../domain/entities/user_entity.dart';
+import '../bloc/authentication_bloc.dart';
 
 class EditProfilePage extends StatefulWidget {
   const EditProfilePage({super.key});
@@ -17,30 +20,31 @@ class EditProfilePage extends StatefulWidget {
 
 class _EditProfilePageState extends State<EditProfilePage> {
   final _formKey = GlobalKey<FormState>();
-  final _fullNameController = TextEditingController(text: 'Jane Cooper');
-  final _emailController = TextEditingController(
-    text: 'jane.cooper@example.com',
-  );
-  final _phoneController = TextEditingController(text: '+1 (555) 000-1234');
-  final _bioController = TextEditingController(
-    text:
-        'Product Designer based in Brooklyn. I love creating clean interfaces and complex systems.',
-  );
-  bool _twoFactorEnabled = true;
+  final _fullNameController = TextEditingController();
+  final _emailController = TextEditingController();
+  bool _initialized = false;
 
   @override
   void dispose() {
     _fullNameController.dispose();
     _emailController.dispose();
-    _phoneController.dispose();
-    _bioController.dispose();
     super.dispose();
+  }
+
+  void _populateFields(UserEntity user) {
+    if (!_initialized) {
+      _fullNameController.text = user.userName;
+      _emailController.text = user.email;
+      _initialized = true;
+    }
   }
 
   void _saveChanges() {
     if (_formKey.currentState?.validate() ?? false) {
-      // TODO: Integrate with profile bloc
-      Navigator.of(context).maybePop();
+      context.read<AuthenticationBloc>().add(UpdateProfileRequested(
+            userName: _fullNameController.text.trim(),
+            email: _emailController.text.trim(),
+          ));
     }
   }
 
@@ -78,103 +82,108 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: 16.h),
-                ProfileAvatar(
-                  fallbackText: 'Jane Cooper',
-                  onEditTap: () {
-                    // TODO: Pick image
-                  },
-                ),
-                SizedBox(height: 12.h),
-                Text(
-                  'Jane Cooper',
-                  style: TextStyle(
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.textPrimary,
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  'jane.cooper@example.com',
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    color: AppTheme.textSecondary,
-                  ),
-                ),
-                SizedBox(height: 28.h),
-                AppTextField(
-                  label: 'FULL NAME',
-                  controller: _fullNameController,
-                  validator: Validators.fullName,
-                ),
-                SizedBox(height: 20.h),
-                AppTextField(
-                  label: 'EMAIL ADDRESS',
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: Validators.email,
-                ),
-                SizedBox(height: 20.h),
-                AppTextField(
-                  label: 'PHONE NUMBER',
-                  controller: _phoneController,
-                  keyboardType: TextInputType.phone,
-                  validator: Validators.phone,
-                ),
-                SizedBox(height: 20.h),
-                AppTextField(
-                  label: 'BIO',
-                  controller: _bioController,
-                  placeholder: 'Tell us about yourself',
-                  maxLines: 4,
-                  validator: (v) => Validators.bio(v),
-                ),
-                SizedBox(height: 28.h),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'SECURITY',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.textSecondary,
-                      letterSpacing: 0.5,
+      body: BlocConsumer<AuthenticationBloc, AuthenticationState>(
+        listener: (context, state) {
+          if (state is ProfileUpdated) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Profile updated successfully'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.of(context).pop();
+          }
+          if (state is AuthenticationError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+            );
+          }
+        },
+        builder: (context, state) {
+          UserEntity? user;
+          if (state is Authenticated) user = state.user;
+          if (state is ProfileUpdated) user = state.user;
+
+          if (user != null) _populateFields(user);
+
+          final isLoading = state is AuthenticationLoading;
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(height: 16.h),
+                    ProfileAvatar(
+                      fallbackText: user?.userName ?? '?',
                     ),
-                  ),
+                    SizedBox(height: 12.h),
+                    Text(
+                      user?.userName ?? '',
+                      style: TextStyle(
+                        fontSize: 22.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.textPrimary,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      user?.email ?? '',
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        color: AppTheme.textSecondary,
+                      ),
+                    ),
+                    SizedBox(height: 28.h),
+                    AppTextField(
+                      label: 'FULL NAME',
+                      controller: _fullNameController,
+                      validator: Validators.fullName,
+                      enabled: !isLoading,
+                    ),
+                    SizedBox(height: 20.h),
+                    AppTextField(
+                      label: 'EMAIL ADDRESS',
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: Validators.email,
+                      enabled: !isLoading,
+                    ),
+                    SizedBox(height: 28.h),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'SECURITY',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.textSecondary,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12.h),
+                    SettingsListTile(
+                      icon: Icons.lock_outline,
+                      title: 'Change Password',
+                      onTap: () {},
+                    ),
+                    SizedBox(height: 32.h),
+                    AppButton(
+                      label: 'Save Changes',
+                      isLoading: isLoading,
+                      onPressed: _saveChanges,
+                    ),
+                    SizedBox(height: 40.h),
+                  ],
                 ),
-                SizedBox(height: 12.h),
-                SettingsListTile(
-                  icon: Icons.lock_outline,
-                  title: 'Change Password',
-                  onTap: () {},
-                ),
-                SettingsListTile(
-                  icon: Icons.shield_outlined,
-                  title: 'Two-Factor Auth',
-                  trailing: Switch(
-                    value: _twoFactorEnabled,
-                    onChanged: (v) => setState(() => _twoFactorEnabled = v),
-                    activeTrackColor: AppTheme.primaryBlue,
-                  ),
-                  onTap: () =>
-                      setState(() => _twoFactorEnabled = !_twoFactorEnabled),
-                ),
-                SizedBox(height: 32.h),
-                AppButton(label: 'Save Changes', onPressed: _saveChanges),
-                SizedBox(height: 40.h),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
