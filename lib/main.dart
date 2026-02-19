@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:user_management_system/src/service_locator.dart';
 
 import 'src/features/authentication/presentation/pages/edit_profile.dart';
 import 'src/features/authentication/presentation/pages/login.dart';
@@ -7,6 +8,8 @@ import 'src/features/authentication/presentation/pages/register.dart';
 import 'src/shared/theme/app_theme.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  init();
   runApp(const UserManagementApp());
 }
 
