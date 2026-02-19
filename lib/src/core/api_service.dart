@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:user_management_system/src/core/connection_checker.dart';
 import 'package:user_management_system/src/core/endpoints.dart';
 
 import 'package:user_management_system/src/core/exception.dart';
+import 'package:user_management_system/src/core/security/ssl_pinning_interceptor.dart';
 
 /// A reusable and robust API service class using Dio.
 class ApiService {
@@ -34,7 +36,10 @@ class ApiService {
           },
         ),
       ) {
-    // Add interceptors for logging and error handling
+    if (!kIsWeb) {
+      SslPinningConfig.apply(_dio);
+    }
+
     _dio.interceptors.add(
       LogInterceptor(
         requestBody: true,

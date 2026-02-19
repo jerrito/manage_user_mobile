@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'src/core/security/app_security.dart';
 import 'src/features/authentication/presentation/bloc/authentication_bloc.dart';
 import 'src/features/authentication/presentation/pages/edit_profile.dart';
 import 'src/features/authentication/presentation/pages/home.dart';
@@ -10,9 +12,18 @@ import 'src/features/authentication/presentation/pages/register.dart';
 import 'src/service_locator.dart';
 import 'src/shared/theme/app_theme.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
   init();
+
+  await AppSecurity.instance.initialize();
+
   runApp(const UserManagementApp());
 }
 
