@@ -38,6 +38,7 @@ dependencies:
   equatable: ^2.0.8
   dio: ^5.9.1
   dartz: ^0.10.1
+  data_connection_checker_nulls: ^0.0.2
 
 dev_dependencies:
   flutter_test:
