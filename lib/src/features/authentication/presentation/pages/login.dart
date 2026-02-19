@@ -50,9 +50,9 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 SizedBox(height: 24.h),
                 const AuthHeader(
-                  icon: Icons.shield,
-                  title: 'SecureVault',
-                  subtitle: 'Safe & Secure Access',
+                  icon: Icons.person,
+                  title: 'UMS',
+                  subtitle: 'User Management System',
                 ),
                 SizedBox(height: 40.h),
                 Text(
@@ -67,7 +67,10 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(height: 8.h),
                 Text(
                   'Please enter your details to sign in',
-                  style: TextStyle(fontSize: 15.sp, color: AppTheme.textSecondary),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: AppTheme.textSecondary,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 32.h),
@@ -93,11 +96,11 @@ class _LoginPageState extends State<LoginPage> {
                       setState(() => _obscurePassword = !_obscurePassword),
                   validator: (v) => Validators.required(v, 'Password'),
                 ),
-                SizedBox(height: 12.h),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: AppTextLink(label: 'Forgot Password?', onTap: () {}),
-                ),
+                // SizedBox(height: 12.h),
+                // Align(
+                //   alignment: Alignment.centerRight,
+                //   child: AppTextLink(label: 'Forgot Password?', onTap: () {}),
+                // ),
                 SizedBox(height: 24.h),
                 AppButton(
                   label: 'Sign In',
