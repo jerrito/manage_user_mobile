@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 
@@ -29,10 +30,10 @@ class AppButton extends StatelessWidget {
           backgroundColor: backgroundColor ?? AppTheme.primaryBlue,
         ),
         child: isLoading
-            ? const SizedBox(
-                height: 24,
-                width: 24,
-                child: CircularProgressIndicator(
+            ? SizedBox(
+                height: 24.r,
+                width: 24.r,
+                child: const CircularProgressIndicator(
                   strokeWidth: 2,
                   valueColor: AlwaysStoppedAnimation<Color>(AppTheme.white),
                 ),
@@ -42,15 +43,15 @@ class AppButton extends StatelessWidget {
                 children: [
                   Text(
                     label.toUpperCase(),
-                    style: const TextStyle(
-                      fontSize: 16,
+                    style: TextStyle(
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
                   ),
                   if (icon != null) ...[
-                    const SizedBox(width: 8),
-                    Icon(icon, size: 20),
+                    SizedBox(width: 8.w),
+                    Icon(icon, size: 20.r),
                   ],
                 ],
               ),

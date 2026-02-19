@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 
@@ -20,34 +21,34 @@ class SettingsListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
+      margin: EdgeInsets.only(bottom: 8.h),
       decoration: BoxDecoration(
         color: AppTheme.inputBackground,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             child: Row(
               children: [
-                Icon(icon, size: 22, color: AppTheme.textSecondary),
-                const SizedBox(width: 14),
+                Icon(icon, size: 22.r, color: AppTheme.textSecondary),
+                SizedBox(width: 14.w),
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
-                      fontSize: 16,
+                    style: TextStyle(
+                      fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
                       color: AppTheme.textPrimary,
                     ),
                   ),
                 ),
                 trailing ??
-                    Icon(Icons.chevron_right, color: AppTheme.textMuted, size: 24),
+                    Icon(Icons.chevron_right, color: AppTheme.textMuted, size: 24.r),
               ],
             ),
           ),

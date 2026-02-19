@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 import '../validation/validators.dart';
@@ -24,7 +25,7 @@ class PasswordStrengthIndicator extends StatelessWidget {
             Text(
               'STRENGTH',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w600,
                 color: AppTheme.textSecondary,
                 letterSpacing: 0.5,
@@ -32,17 +33,17 @@ class PasswordStrengthIndicator extends StatelessWidget {
             ),
             Text(
               strength.label,
-              style: const TextStyle(
-                fontSize: 14,
+              style: TextStyle(
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
                 color: AppTheme.primaryBlue,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         ClipRRect(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(4.r),
           child: LinearProgressIndicator(
             value: strength.progress,
             backgroundColor: AppTheme.inputBackground,

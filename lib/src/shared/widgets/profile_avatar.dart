@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 
@@ -19,14 +20,15 @@ class ProfileAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scaledSize = size.w;
     return SizedBox(
-      width: size + 32,
-      height: size + 32,
+      width: scaledSize + 32.w,
+      height: scaledSize + 32.w,
       child: Stack(
         alignment: Alignment.center,
         children: [
           CircleAvatar(
-            radius: size / 2,
+            radius: scaledSize / 2,
             backgroundColor: AppTheme.inputBackground,
             backgroundImage: imageUrl != null && imageUrl!.isNotEmpty
                 ? NetworkImage(imageUrl!)
@@ -35,7 +37,7 @@ class ProfileAvatar extends StatelessWidget {
                 ? Text(
                     (fallbackText ?? '?').substring(0, 1).toUpperCase(),
                     style: TextStyle(
-                      fontSize: size / 2,
+                      fontSize: scaledSize / 2,
                       fontWeight: FontWeight.bold,
                       color: AppTheme.textSecondary,
                     ),
@@ -49,14 +51,14 @@ class ProfileAvatar extends StatelessWidget {
               child: GestureDetector(
                 onTap: onEditTap,
                 child: Container(
-                  width: 36,
-                  height: 36,
+                  width: 36.r,
+                  height: 36.r,
                   decoration: BoxDecoration(
                     color: const Color(0xFFE0E7FF),
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppTheme.white, width: 2),
+                    border: Border.all(color: AppTheme.white, width: 2.w),
                   ),
-                  child: const Icon(Icons.edit, size: 18, color: AppTheme.primaryBlue),
+                  child: Icon(Icons.edit, size: 18.r, color: AppTheme.primaryBlue),
                 ),
               ),
             ),

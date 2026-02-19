@@ -39,6 +39,8 @@ dependencies:
   dio: ^5.9.1
   dartz: ^0.10.1
   data_connection_checker_nulls: ^0.0.2
+  flutter_secure_storage: ^10.0.0
+  flutter_screenutil: ^5.9.3
 
 dev_dependencies:
   flutter_test:

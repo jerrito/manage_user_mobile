@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../shared/theme/app_theme.dart';
 import '../../../../shared/validation/validators.dart';
@@ -51,14 +52,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.chevron_left),
+          icon: Icon(Icons.chevron_left, size: 24.r),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        leadingWidth: 48,
-        title: const Text(
+        leadingWidth: 48.w,
+        title: Text(
           'Edit Profile',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 18.sp,
             fontWeight: FontWeight.w600,
             color: AppTheme.textPrimary,
           ),
@@ -79,54 +80,57 @@ class _EditProfilePageState extends State<EditProfilePage> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 16),
+                SizedBox(height: 16.h),
                 ProfileAvatar(
                   fallbackText: 'Jane Cooper',
                   onEditTap: () {
                     // TODO: Pick image
                   },
                 ),
-                const SizedBox(height: 12),
-                const Text(
+                SizedBox(height: 12.h),
+                Text(
                   'Jane Cooper',
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 22.sp,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4.h),
                 Text(
                   'jane.cooper@example.com',
-                  style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
-                const SizedBox(height: 28),
+                SizedBox(height: 28.h),
                 AppTextField(
                   label: 'FULL NAME',
                   controller: _fullNameController,
                   validator: Validators.fullName,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 AppTextField(
                   label: 'EMAIL ADDRESS',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   validator: Validators.email,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 AppTextField(
                   label: 'PHONE NUMBER',
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
                   validator: Validators.phone,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 AppTextField(
                   label: 'BIO',
                   controller: _bioController,
@@ -134,20 +138,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   maxLines: 4,
                   validator: (v) => Validators.bio(v),
                 ),
-                const SizedBox(height: 28),
+                SizedBox(height: 28.h),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'SECURITY',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.textSecondary,
                       letterSpacing: 0.5,
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
                 SettingsListTile(
                   icon: Icons.lock_outline,
                   title: 'Change Password',
@@ -164,9 +168,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onTap: () =>
                       setState(() => _twoFactorEnabled = !_twoFactorEnabled),
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 AppButton(label: 'Save Changes', onPressed: _saveChanges),
-                const SizedBox(height: 40),
+                SizedBox(height: 40.h),
               ],
             ),
           ),

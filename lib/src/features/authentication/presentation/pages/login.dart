@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../shared/theme/app_theme.dart';
 import '../../../../shared/validation/validators.dart';
@@ -6,7 +7,6 @@ import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/app_text_link.dart';
 import '../../../../shared/widgets/auth_header.dart';
-import '../../../../shared/widgets/secondary_button.dart';
 import '../../../../shared/widgets/section_divider.dart';
 
 class LoginPage extends StatefulWidget {
@@ -42,35 +42,35 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: AppTheme.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 24),
+                SizedBox(height: 24.h),
                 const AuthHeader(
                   icon: Icons.shield,
                   title: 'SecureVault',
                   subtitle: 'Safe & Secure Access',
                 ),
-                const SizedBox(height: 40),
-                const Text(
+                SizedBox(height: 40.h),
+                Text(
                   'Welcome Back',
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 24.sp,
                     fontWeight: FontWeight.bold,
                     color: AppTheme.textPrimary,
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Text(
                   'Please enter your details to sign in',
-                  style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
+                  style: TextStyle(fontSize: 15.sp, color: AppTheme.textSecondary),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 AppTextField(
                   label: 'EMAIL ADDRESS',
                   controller: _emailController,
@@ -79,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
                   keyboardType: TextInputType.emailAddress,
                   validator: Validators.email,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 AppTextField(
                   label: 'PASSWORD',
                   controller: _passwordController,
@@ -93,29 +93,27 @@ class _LoginPageState extends State<LoginPage> {
                       setState(() => _obscurePassword = !_obscurePassword),
                   validator: (v) => Validators.required(v, 'Password'),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12.h),
                 Align(
                   alignment: Alignment.centerRight,
                   child: AppTextLink(label: 'Forgot Password?', onTap: () {}),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 24.h),
                 AppButton(
                   label: 'Sign In',
                   icon: Icons.arrow_forward,
                   onPressed: _signIn,
                 ),
-                const SizedBox(height: 28),
+                SizedBox(height: 28.h),
                 const SectionDivider(label: 'QUICK LOGIN'),
-                const SizedBox(height: 20),
-
-                const SizedBox(height: 28),
+                SizedBox(height: 28.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       'Don\'t have an account? ',
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 15.sp,
                         color: AppTheme.textSecondary,
                       ),
                     ),

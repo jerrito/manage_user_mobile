@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../shared/theme/app_theme.dart';
 import '../../../../shared/validation/validators.dart';
@@ -46,9 +47,9 @@ class _RegisterPageState extends State<RegisterPage> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 24,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 24.w,
+                  vertical: 24.h,
                 ),
                 child: Form(
                   key: _formKey,
@@ -61,14 +62,14 @@ class _RegisterPageState extends State<RegisterPage> {
                         subtitle:
                             'Sign up to get started with our secure platform.',
                       ),
-                      const SizedBox(height: 32),
+                      SizedBox(height: 32.h),
                       AppTextField(
                         label: 'FULL NAME',
                         controller: _fullNameController,
                         placeholder: 'Enter your full name.',
                         validator: Validators.fullName,
                       ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       AppTextField(
                         label: 'EMAIL ADDRESS',
                         controller: _emailController,
@@ -76,7 +77,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         keyboardType: TextInputType.emailAddress,
                         validator: Validators.email,
                       ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: 20.h),
                       AppTextField(
                         label: 'PASSWORD',
                         controller: _passwordController,
@@ -91,23 +92,23 @@ class _RegisterPageState extends State<RegisterPage> {
                         validator: (v) => Validators.password(v),
                         onChanged: (_) => setState(() {}),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16.h),
                       PasswordStrengthIndicator(
                         password: _passwordController.text,
                       ),
-                      const SizedBox(height: 28),
+                      SizedBox(height: 28.h),
                       AppButton(
                         label: 'Create Account',
                         onPressed: _createAccount,
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             'Already have an account? ',
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 15.sp,
                               color: AppTheme.textSecondary,
                             ),
                           ),
@@ -121,16 +122,16 @@ class _RegisterPageState extends State<RegisterPage> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24.h),
                       Text(
                         'By signing up, you agree to our ',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 13.sp,
                           color: AppTheme.textSecondary,
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4.h),
                     ],
                   ),
                 ),

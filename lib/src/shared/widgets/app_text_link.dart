@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 
@@ -24,7 +25,7 @@ class AppTextLink extends StatelessWidget {
         style: TextStyle(
           color: AppTheme.primaryBlue,
           fontWeight: bold ? FontWeight.w600 : FontWeight.normal,
-          fontSize: 15,
+          fontSize: 15.sp,
         ),
       ),
     );

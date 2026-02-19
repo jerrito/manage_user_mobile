@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_theme.dart';
 
@@ -50,13 +51,13 @@ class AppTextField extends StatelessWidget {
         Text(
           label.toUpperCase(),
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 12.sp,
             fontWeight: FontWeight.w600,
             color: AppTheme.textSecondary,
             letterSpacing: 0.5,
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         TextFormField(
           controller: controller,
           obscureText: obscureText,
@@ -71,13 +72,13 @@ class AppTextField extends StatelessWidget {
           autofocus: autofocus,
           decoration: InputDecoration(
             hintText: placeholder,
-            hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 15),
+            hintStyle: TextStyle(color: AppTheme.textMuted, fontSize: 15.sp),
             prefixIcon: leadingIcon != null
-                ? Icon(leadingIcon, size: 22, color: AppTheme.textSecondary)
+                ? Icon(leadingIcon, size: 22.r, color: AppTheme.textSecondary)
                 : null,
             suffixIcon: trailingIcon != null
                 ? IconButton(
-                    icon: Icon(trailingIcon, size: 22, color: AppTheme.textSecondary),
+                    icon: Icon(trailingIcon, size: 22.r, color: AppTheme.textSecondary),
                     onPressed: onTrailingIconTap,
                   )
                 : null,
