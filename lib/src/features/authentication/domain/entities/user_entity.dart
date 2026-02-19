@@ -7,6 +7,7 @@ class UserEntity extends Equatable {
   final String? phoneNumber;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String? fullName;
 
   const UserEntity({
     required this.id,
@@ -15,6 +16,7 @@ class UserEntity extends Equatable {
     this.phoneNumber,
     required this.createdAt,
     required this.updatedAt,
+    this.fullName,
   });
 
   @override
@@ -25,5 +27,6 @@ class UserEntity extends Equatable {
     phoneNumber,
     createdAt,
     updatedAt,
+    fullName,
   ];
 }

@@ -11,6 +11,7 @@ abstract class RemoteDataSource {
     required String email,
     required String password,
     String? phoneNumber,
+    required String fullName,
   });
 
   Future<({UserModel user, String token, String refreshToken})> signIn({
@@ -47,10 +48,12 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     required String email,
     required String password,
     String? phoneNumber,
+    required String fullName,
   }) async {
     try {
       final body = <String, dynamic>{
         'userName': userName,
+        'fullName': fullName,
         'email': email,
         'password': password,
       };
@@ -78,25 +81,25 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     required String email,
     required String password,
   }) async {
-    try {
-      final response = await apiService.post(
-        Endpoints.signIn,
-        data: {'email': email, 'password': password},
-      );
+    // try {
+    final response = await apiService.post(
+      Endpoints.signIn,
+      data: {'email': email, 'password': password},
+    );
 
-      final user = UserModel.fromJson(response['user']);
-      final token = response['token'] as String;
-      final refreshToken = response['refreshToken'] as String;
+    final user = UserModel.fromJson(response['user']);
+    final token = response['token'] as String;
+    final refreshToken = response['refreshToken'] as String;
 
-      await tokenStorage.saveAccessToken(token);
-      await tokenStorage.saveRefreshToken(refreshToken);
+    await tokenStorage.saveAccessToken(token);
+    await tokenStorage.saveRefreshToken(refreshToken);
 
-      return (user: user, token: token, refreshToken: refreshToken);
-    } on ApiException {
-      rethrow;
-    } catch (e) {
-      throw ApiException('Failed to sign in');
-    }
+    return (user: user, token: token, refreshToken: refreshToken);
+    // } on ApiException {
+    //   rethrow;
+    // } catch (e) {
+    //   throw ApiException('Failed to sign in');
+    // }
   }
 
   @override

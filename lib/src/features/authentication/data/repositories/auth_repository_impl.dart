@@ -11,7 +11,11 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<Either<String, ({UserEntity user, String? token, String refreshToken})>> signUp({
+  Future<
+    Either<String, ({UserEntity user, String? token, String refreshToken})>
+  >
+  signUp({
+    required String fullName,
     required String userName,
     required String email,
     required String password,
@@ -23,6 +27,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
         phoneNumber: phoneNumber,
+        fullName: fullName,
       );
       return Right(result);
     } on ApiException catch (e) {
@@ -31,10 +36,8 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<String, ({UserEntity user, String token, String refreshToken})>> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<Either<String, ({UserEntity user, String token, String refreshToken})>>
+  signIn({required String email, required String password}) async {
     try {
       final result = await remoteDataSource.signIn(
         email: email,

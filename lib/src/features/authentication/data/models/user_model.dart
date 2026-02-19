@@ -8,6 +8,7 @@ class UserModel extends UserEntity {
     super.phoneNumber,
     required super.createdAt,
     required super.updatedAt,
+    super.fullName,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -18,6 +19,7 @@ class UserModel extends UserEntity {
       phoneNumber: json['phoneNumber'] as String?,
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
+      fullName: json['fullName'] as String?,
     );
   }
 
@@ -29,6 +31,7 @@ class UserModel extends UserEntity {
       'phoneNumber': phoneNumber,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
+      'fullName': fullName,
     };
   }
 }
