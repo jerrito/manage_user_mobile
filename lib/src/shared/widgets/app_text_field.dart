@@ -78,7 +78,11 @@ class AppTextField extends StatelessWidget {
                 : null,
             suffixIcon: trailingIcon != null
                 ? IconButton(
-                    icon: Icon(trailingIcon, size: 22.r, color: AppTheme.textSecondary),
+                    icon: Icon(
+                      trailingIcon,
+                      size: 22.r,
+                      color: AppTheme.textSecondary,
+                    ),
                     onPressed: onTrailingIconTap,
                   )
                 : null,

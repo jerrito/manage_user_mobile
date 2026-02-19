@@ -21,7 +21,7 @@ class Validators {
     return null;
   }
 
-  static String? password(String? value, {int minLength = 8}) {
+  static String? password(String? value, {int minLength = 6}) {
     if (value == null || value.isEmpty) {
       return 'Password is required';
     }
