@@ -67,10 +67,7 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 8),
                 Text(
                   'Please enter your details to sign in',
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: AppTheme.textSecondary,
-                  ),
+                  style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),
@@ -89,8 +86,11 @@ class _LoginPageState extends State<LoginPage> {
                   placeholder: '••••••••',
                   leadingIcon: Icons.lock_outline,
                   obscureText: _obscurePassword,
-                  trailingIcon: _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                  onTrailingIconTap: () => setState(() => _obscurePassword = !_obscurePassword),
+                  trailingIcon: _obscurePassword
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  onTrailingIconTap: () =>
+                      setState(() => _obscurePassword = !_obscurePassword),
                   validator: (v) => Validators.required(v, 'Password'),
                 ),
                 const SizedBox(height: 12),
@@ -107,42 +107,24 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 28),
                 const SectionDivider(label: 'QUICK LOGIN'),
                 const SizedBox(height: 20),
-                SecondaryButton(
-                  label: 'Biometric Sign In',
-                  icon: Icons.fingerprint,
-                  onPressed: () {},
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: SecondaryButton(
-                        label: 'Google',
-                        icon: Icons.g_mobiledata,
-                        onPressed: () {},
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: SecondaryButton(
-                        label: 'Apple',
-                        icon: Icons.apple,
-                        onPressed: () {},
-                      ),
-                    ),
-                  ],
-                ),
+
                 const SizedBox(height: 28),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       'Don\'t have an account? ',
-                      style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: AppTheme.textSecondary,
+                      ),
                     ),
-                    AppTextLink(label: 'Create Account', onTap: () {
-                      Navigator.of(context).pushReplacementNamed('/register');
-                    }),
+                    AppTextLink(
+                      label: 'Create Account',
+                      onTap: () {
+                        Navigator.of(context).pushReplacementNamed('/register');
+                      },
+                    ),
                   ],
                 ),
               ],

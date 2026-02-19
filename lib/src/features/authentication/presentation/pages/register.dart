@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../shared/theme/app_theme.dart';
 import '../../../../shared/validation/validators.dart';
 import '../../../../shared/widgets/app_button.dart';
-import '../../../../shared/widgets/app_bottom_nav.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/app_text_link.dart';
 import '../../../../shared/widgets/auth_header.dart';
@@ -47,7 +46,10 @@ class _RegisterPageState extends State<RegisterPage> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 24,
+                ),
                 child: Form(
                   key: _formKey,
                   child: Column(
@@ -56,7 +58,8 @@ class _RegisterPageState extends State<RegisterPage> {
                       const AuthHeader(
                         icon: Icons.lock,
                         title: 'Create Account',
-                        subtitle: 'Sign up to get started with our secure platform.',
+                        subtitle:
+                            'Sign up to get started with our secure platform.',
                       ),
                       const SizedBox(height: 32),
                       AppTextField(
@@ -82,13 +85,16 @@ class _RegisterPageState extends State<RegisterPage> {
                         trailingIcon: _obscurePassword
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        onTrailingIconTap: () =>
-                            setState(() => _obscurePassword = !_obscurePassword),
+                        onTrailingIconTap: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
                         validator: (v) => Validators.password(v),
                         onChanged: (_) => setState(() {}),
                       ),
                       const SizedBox(height: 16),
-                      PasswordStrengthIndicator(password: _passwordController.text),
+                      PasswordStrengthIndicator(
+                        password: _passwordController.text,
+                      ),
                       const SizedBox(height: 28),
                       AppButton(
                         label: 'Create Account',
@@ -108,7 +114,9 @@ class _RegisterPageState extends State<RegisterPage> {
                           AppTextLink(
                             label: 'Log In',
                             onTap: () {
-                              Navigator.of(context).pushReplacementNamed('/login');
+                              Navigator.of(
+                                context,
+                              ).pushReplacementNamed('/login');
                             },
                           ),
                         ],
@@ -123,45 +131,10 @@ class _RegisterPageState extends State<RegisterPage> {
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 4),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AppTextLink(
-                            label: 'Terms of Service',
-                            onTap: () {},
-                          ),
-                          Text(
-                            ' and ',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                          AppTextLink(
-                            label: 'Privacy Policy',
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
                     ],
                   ),
                 ),
               ),
-            ),
-            AppBottomNav(
-              currentIndex: NavItem.register,
-              onTap: (item) {
-                switch (item) {
-                  case NavItem.home:
-                    Navigator.of(context).pushReplacementNamed('/login');
-                    break;
-                  case NavItem.register:
-                    break;
-                  case NavItem.settings:
-                    Navigator.of(context).pushNamed('/edit-profile');
-                    break;
-                }
-              },
             ),
           ],
         ),
