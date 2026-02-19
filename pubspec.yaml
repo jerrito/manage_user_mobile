@@ -42,6 +42,8 @@ dependencies:
   flutter_secure_storage: ^10.0.0
   flutter_screenutil: ^5.9.3
   get_it: ^9.2.0
+  freerasp: ^7.4.0
+  crypto: ^3.0.7
 
 dev_dependencies:
   flutter_test:
